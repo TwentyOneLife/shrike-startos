@@ -36,22 +36,4 @@ export const manifest = setupManifest({
     },
   },
   hardwareAcceleration: true,
-  dependencies: {
-    fulcrum: {
-      description: 'Serves the Bitcoin Blake2b chain to this wallet.',
-      optional: false,
-      metadata: {
-        title: 'Shulcrum',
-        icon: 'https://raw.githubusercontent.com/TwentyOneLife/shulcrum-startos/main/icon.png',
-      },
-    },
-    tor: {
-      description: "Routes the wallet's own connections through Tor.",
-      optional: true,
-      metadata: {
-        title: 'Tor',
-        icon: 'https://raw.githubusercontent.com/Start9Labs/tor-startos/65faea17febc739d910e8c26ff4e61f6333487a8/icon.svg',
-      },
-    },
-  },
 })

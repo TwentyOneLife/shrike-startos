@@ -36,7 +36,7 @@ updates:
       interval: weekly
     groups:
       sdk:
-        patterns: ['@start9labs/*', 'tor-startos']
+        patterns: ['@start9labs/*']
       tooling:
         patterns: ['typescript', 'prettier', '@vercel/ncc', '@types/*']
     commit-message:

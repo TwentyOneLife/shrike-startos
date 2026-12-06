@@ -33,7 +33,9 @@ export const createDefaultStore = async (effects: T.Effects) => {
   // check if the file exists (from previous installs or upgrades)
   const conf = await store.read().once()
   if (conf) {
-    // already exists — nothing to migrate (stale user/password keys will be preserved but ignored)
+    // Already exists: nothing to migrate. Since start-sdk 3.0 this shape is strict, so keys it does
+    // not name (stale user/password from the template, the old `shrike.proxy` setting) are dropped
+    // at the next write instead of being kept and ignored.
     console.log('settings already exist, skipping default creation')
     return
   }

@@ -2,8 +2,10 @@ import { FileHelper, z } from '@start9labs/start-sdk'
 import { sdk } from '../sdk'
 
 // Only the fields this package sets. Shrike's config carries many more and the user may change
-// them in the wallet, so this is merged into the file rather than written over it.
-const shape = z.object({
+// them in the wallet, so this is merged into the file rather than written over it. Loose, and it
+// has to be: since start-sdk 3.0 a `z.object` shape deletes every key it does not declare on the
+// next merge, which here would wipe the wallet's own settings at every start.
+const shape = z.looseObject({
   // A plain string, not the literal this package writes. `merge` validates the merged object, so a
   // literal here rejects the value already in the file: on a network with no server configured
   // nothing overrides `BITCOIN_CORE`, validation fails, and startup dies. Same shape of mistake as
